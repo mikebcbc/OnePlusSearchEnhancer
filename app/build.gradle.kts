@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.rio.opluslauncher"
+    namespace = "com.mikebcbc.oneplusswipe"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.rio.opluslauncher"
+        applicationId = "com.mikebcbc.oneplusswipe"
         minSdk = 31
         targetSdk = 34
         versionCode = 3

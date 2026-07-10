@@ -1,4 +1,4 @@
-package com.rio.opluslauncher.ui
+package com.mikebcbc.oneplusswipe.ui
 
 import android.app.Activity
 import android.graphics.Color
@@ -12,6 +12,7 @@ import com.highcapable.yukihookapi.YukiHookAPI
 
 /**
  * Module status and configuration page.
+ * Author: mikebcbc
  */
 class MainActivity : Activity() {
 
@@ -26,7 +27,6 @@ class MainActivity : Activity() {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
         }
 
-        // Status Text
         val statusTv = TextView(this).apply {
             textSize = 18f
             gravity = Gravity.CENTER
@@ -46,7 +46,6 @@ class MainActivity : Activity() {
             return
         }
 
-        // Configuration Section
         val configTitle = TextView(this).apply {
             text = "Pull-down Redirection"
             textSize = 16f
@@ -78,7 +77,6 @@ class MainActivity : Activity() {
         }
         rootLayout.addView(etPackage)
 
-        // Read configuration
         val sp = getSharedPreferences("settings", MODE_PRIVATE)
         val currentType = sp.getString("redirect_type", "drawer")
         val currentPackage = sp.getString("custom_package", "")
@@ -91,7 +89,6 @@ class MainActivity : Activity() {
         }
         etPackage.setText(currentPackage)
 
-        // Listen for changes
         radioGroup.setOnCheckedChangeListener { _, checkedId ->
             val type = if (checkedId == rbCustom.id) "custom" else "drawer"
             sp.edit().putString("redirect_type", type).apply()

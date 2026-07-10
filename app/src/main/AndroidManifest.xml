@@ -6,7 +6,7 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-        <package android:name="com.rio.opluslauncher" />
+        <package android:name="com.mikebcbc.oneplusswipe" />
     </queries>
 
     <application
@@ -14,23 +14,19 @@
         android:label="@string/app_name"
         android:supportsRtl="true">
 
-        <!-- ===== Xposed / LSPosed 模块声明 ===== -->
         <meta-data
             android:name="xposedmodule"
             android:value="true" />
         <meta-data
             android:name="xposeddescription"
             android:value="@string/xposed_description" />
-        <!-- 82 = 兼容 LSPosed 的最低 Xposed API 版本 -->
         <meta-data
             android:name="xposedminversion"
             android:value="82" />
-        <!-- 作用域:只注入一加系统桌面 -->
         <meta-data
             android:name="xposedscope"
             android:resource="@array/xposed_scope" />
 
-        <!-- Module configuration/status page -->
         <activity
             android:name=".ui.MainActivity"
             android:exported="true">
@@ -40,10 +36,9 @@
             </intent-filter>
         </activity>
 
-        <!-- Cross-process Configuration Provider -->
         <provider
             android:name=".provider.ConfigProvider"
-            android:authorities="com.rio.opluslauncher.config"
+            android:authorities="com.mikebcbc.oneplusswipe.config"
             android:exported="true" />
     </application>
 
