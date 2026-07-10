@@ -49,7 +49,12 @@ object SwipeDownToSearchHook {
                         val launcher = args.getOrNull(0)
                         if (controller == null || launcher == null) return@replaceAny false
 
-                        val context = launcher as Context
+                        // Safe cast to Context to avoid crash if signature changes
+                        val context = launcher as? Context ?: run {
+                            YLog.error("Launcher object is not a Context, cannot proceed")
+                            return@replaceAny false
+                        }
+
                         val (redirectType, targetPackage) = getConfig(context)
                         
                         YLog.info("Pull-down gesture: type=$redirectType, package=$targetPackage")

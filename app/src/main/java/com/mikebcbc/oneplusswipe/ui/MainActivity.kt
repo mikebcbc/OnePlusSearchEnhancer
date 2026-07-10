@@ -49,7 +49,7 @@ class MainActivity : Activity() {
         val configTitle = TextView(this).apply {
             text = "Pull-down Redirection"
             textSize = 16f
-            setTextColor(Color.BLACK)
+            // Removed hard-coded Color.BLACK for dark mode support
             setPadding(0, 24, 0, 16)
         }
         rootLayout.addView(configTitle)
@@ -106,7 +106,7 @@ class MainActivity : Activity() {
         val noteTv = TextView(this).apply {
             text = "\nNote: You may need to restart the launcher for changes to take effect."
             textSize = 12f
-            setTextColor(Color.GRAY)
+            // Removed hard-coded Color.GRAY for dark mode support
         }
         rootLayout.addView(noteTv)
 

@@ -15,7 +15,9 @@ object SearchResultHook {
 
     private const val SEARCH_CONTAINER_BASE = "com.android.launcher3.allapps.search.AppsSearchContainerLayout"
     private const val SEARCH_CONTAINER_TASKBAR = "com.android.launcher3.allapps.search.LauncherTaskbarAppsSearchContainerLayout"
-    private const val APP_INFO_CLASS = "com.android.launcher3.allapps.AppInfo"
+    
+    // Fixed: Using the correct AppInfo class path for model data
+    private const val APP_INFO_CLASS = "com.android.launcher3.model.data.AppInfo"
     private const val ADAPTER_ITEM_CLASS = "com.android.launcher3.allapps.BaseAllAppsAdapter\$AdapterItem"
 
     private const val MAX_RESULTS = 4
