@@ -4,11 +4,10 @@ import android.content.Context
 import android.content.SharedPreferences
 
 /**
- * 搜索历史存储 + 「搜索活跃」时间跟踪。
+ * Storage for search history and "search active" window tracking.
  *
- * 记录「从搜索里启动过的 App」包名,按最近使用排序。
- * 存储位置:桌面进程自己的 SharedPreferences(rio_search_history)。
- * 读写都发生在桌面进程内(Hook 代码就跑在桌面进程),不需要跨进程。
+ * Records package names of apps launched from search, sorted by recency.
+ * Storage: Launcher's SharedPreferences (rio_search_history).
  */
 object SearchHistoryManager {
 
@@ -16,23 +15,23 @@ object SearchHistoryManager {
     private const val KEY_RECENT = "recent_packages"
     private const val MAX_RECENT = 12
 
-    /** 启动算「来自搜索」的时间窗(毫秒) */
+    /** Window in which a launch is considered "from search" (ms) */
     private const val SEARCH_WINDOW_MS = 30_000L
 
-    /** 最近一次「搜索活跃」(用户输入 或 历史展示)的时间戳 */
+    /** Timestamp of last "search activity" (input or history display) */
     @Volatile
     private var lastSearchActiveTime = 0L
 
-    /** 标记当前处于搜索活跃状态(输入框被使用 / 历史正在展示)。 */
+    /** Mark that search is currently active (input being used or history shown). */
     fun markSearchActive() {
         lastSearchActiveTime = System.currentTimeMillis()
     }
 
-    /** 当前是否还在「来自搜索」的时间窗内。 */
+    /** Check if current time is within the search active window. */
     fun isWithinSearchWindow(): Boolean =
         System.currentTimeMillis() - lastSearchActiveTime <= SEARCH_WINDOW_MS
 
-    /** 记录一次启动:把包名挪到最前,去重,限长。 */
+    /** Record a launch: move to front, de-duplicate, and trim. */
     fun record(context: Context, packageName: String) {
         if (packageName.isEmpty()) return
         val sp = prefs(context)
@@ -41,7 +40,7 @@ object SearchHistoryManager {
         sp.edit().putString(KEY_RECENT, updated.joinToString(",")).apply()
     }
 
-    /** 取最近启动过的包名,最近的在前。 */
+    /** Get recently launched package names, most recent first. */
     fun getRecent(context: Context): List<String> = read(prefs(context))
 
     private fun prefs(context: Context): SharedPreferences =

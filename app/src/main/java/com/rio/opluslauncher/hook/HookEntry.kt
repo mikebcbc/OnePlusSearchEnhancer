@@ -9,15 +9,12 @@ import com.highcapable.yukihookapi.hook.xposed.proxy.IYukiHookXposedInit
 import com.rio.opluslauncher.BuildConfig
 
 /**
- * 模块的 Xposed 入口。
- *
- * @InjectYukiHookWithXposed 会让 KSP 在编译期自动生成 xposed_init 等样板代码,
- * 不需要手写 assets/xposed_init。
+ * Xposed Entry point for the module.
  */
 @InjectYukiHookWithXposed
 object HookEntry : IYukiHookXposedInit {
 
-    /** 目标桌面包名 —— 模块作用域也只勾这一个 */
+    /** Target launcher package name */
     private const val LAUNCHER_PACKAGE = "com.android.launcher"
 
     override fun onInit() = YukiHookAPI.configs {
@@ -30,25 +27,22 @@ object HookEntry : IYukiHookXposedInit {
 
     override fun onHook() = YukiHookAPI.encase {
         loadApp(name = LAUNCHER_PACKAGE) {
-            // 第一步:确认模块确实被注入了桌面进程。
-            // 装好后用  adb logcat | grep OPlusLauncherMod  能看到这行日志。
             onAppLifecycle {
                 onCreate {
-                    YLog.info("模块已注入桌面进程:$packageName")
+                    YLog.info("Module injected into launcher process: $packageName")
                 }
             }
 
-            // 功能 1:主屏幕下拉 -> 进入抽屉搜索
+            // Feature 1: Home screen pull-down -> Redirect
             SwipeDownToSearchHook.hook(this)
 
-            // 功能 2:抽屉搜索框回车 -> 启动第一个结果
+            // Feature 2: Search bar Enter key -> Launch top result
             EnterKeyLaunchHook.hook(this)
 
-            // 功能 3 + 4 + 5:抽屉搜索结果(两行显示 / 模糊匹配 / 历史)
-            // —— 三者都改 onSearchResult,YukiHook 同方法只能 hook 一次,故合并
+            // Features 3 + 4 + 5: Search results (Layout / Fuzzy / History)
             SearchResultHook.hook(this)
 
-            // 功能 5 的「记录」部分:Hook startActivitySafely 记录启动过的 App
+            // Feature 5 (Recording part): Hook startActivitySafely
             LaunchRecorderHook.hook(this)
         }
     }

@@ -1,0 +1,5 @@
+- [/] Debugging and Fixing Redirection Feature
+    - [/] Investigate MainActivity crash
+    - [ ] Fix Redirection Logic (Prevent Drawer opening after App launch)
+    - [ ] Verify Preferences Cross-process Communication
+    - [ ] Final UI Polish and Verification

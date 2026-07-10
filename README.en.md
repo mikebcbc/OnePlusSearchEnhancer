@@ -10,7 +10,7 @@
 
 | # | Feature | Description |
 |---|---|---|
-| 1 | **Pull-down → drawer search** | Pulling down on the home screen opens the in-launcher app search (replacing the default external HeyTap global search) |
+| 1 | **Pull-down redirection** | Pulling down on the home screen can be redirected to the app drawer search or a custom app (configurable in the module app) |
 | 2 | **Enter to launch top result** | Tapping the IME "Search" key launches the top matching app directly |
 | 3 | **2-row results layout** | Search results show as 2 rows × 4 columns (up to 8 items), pinned just above the search bar |
 | 4 | **Fuzzy matching** | Replaces the default algorithm with prefix > substring > subsequence scoring. **No pinyin** — typing `you` correctly returns YouTube instead of pinyin-matched apps like 邮储银行 (which only matches by initial-letter pinyin `you-chu-yin-hang`) |
